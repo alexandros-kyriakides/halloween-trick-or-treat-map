@@ -12,6 +12,10 @@ import { GoogleMapView } from './GoogleMapView';
 // Google rejects the key, the site uses the Esri/Leaflet maps instead.
 // Demo branch (DEMO=true in Amplify): banner at the top, public group code DEMO, no expiry.
 const IS_DEMO = (import.meta.env.DEMO as string | undefined) === 'true';
+// Set at build time (vite.config.ts): when this build's API key expires, as YYYY-MM-DD.
+declare const __API_KEY_EXPIRES__: string;
+const API_KEY_EXPIRES = typeof __API_KEY_EXPIRES__ === 'string' ? __API_KEY_EXPIRES__ : '';
+const KEY_DAYS_LEFT = API_KEY_EXPIRES ? (Date.parse(API_KEY_EXPIRES) - Date.now()) / 864e5 : Infinity;
 const GOOGLE_MAPS_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() ?? '';
 
 // ---------- small persistence helpers (browser storage can be unavailable; never fatal) ----------
@@ -338,6 +342,7 @@ export default function App() {
       {IS_DEMO && (
         <div className="demo-banner" role="note">
           {t.demoBanner}
+          {KEY_DAYS_LEFT <= 30 && <span className="demo-key-soon">{t.demoKeySoon.replace('{date}', API_KEY_EXPIRES)}</span>}
         </div>
       )}
       <header className="bar">
@@ -411,6 +416,7 @@ export default function App() {
         {loadError && !list && (
           <div className="notice">
             <p>{t.loadFailed}</p>
+            {IS_DEMO && API_KEY_EXPIRES && <p className="demo-key-note">{t.demoKeyNote.replace('{date}', API_KEY_EXPIRES)}</p>}
             <button className="btn" onClick={refresh}>
               {t.retry}
             </button>
