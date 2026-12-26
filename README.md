@@ -55,6 +55,8 @@ To set it up (once):
 
 To clear the demo data, delete the rows in `halloween-map-entries-demo`, or remove any entry from the site with the admin code.
 
+**Redeploy the demo at least once a year.** The public API key lasts 365 days from each deploy (`API_KEY_DAYS` in `amplify/settings.ts`, AWS's maximum). After that the demo shows "Couldn't load the map". To renew it: Amplify → **Hosting → Deployments** → `demo` → **Redeploy this version** (about 10 minutes). The demo site reminds you itself: in the last 30 days its banner shows the expiry date, and if loading fails it shows this step with the date.
+
 ## Admin code (superuser)
 
 Set `SUPER_CODE` in Amplify → Hosting → Environment variables, then **Redeploy this version**. Use at least 10 letters or digits, different from `GROUP_CODE`, for example `GHOST-LANTERN-7Q4K-2026`; the deploy stops if it's too short. Leave it unset to switch the feature off.

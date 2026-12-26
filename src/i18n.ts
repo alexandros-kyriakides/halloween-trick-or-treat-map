@@ -83,6 +83,8 @@ const en = {
   consent:
     'I agree that this location will be visible to anyone with the link, and the details above to anyone with the group code. Everything is deleted automatically from 8 November 2026.',
   demoBanner: "Demo site: try it out, but don't enter real names or addresses. Group code: DEMO",
+  demoKeySoon: 'Site owner: the demo stops working on {date}. Redeploy the demo branch in Amplify before then.',
+  demoKeyNote: "Site owner: the demo's API key lasts 365 days from its last deploy (this one: until {date}). If that date has passed, redeploy the demo branch in Amplify: Hosting → Deployments → demo → Redeploy this version.",
   demoConsent: 'I understand this is a demo: what I enter is visible to anyone with the link and the group code.',
   addToMap: 'Add to map',
   added: 'Added to the map',
@@ -223,6 +225,8 @@ const el: Dict = {
   consent:
     'Συμφωνώ ότι αυτή η τοποθεσία θα είναι ορατή σε όποιον έχει τον σύνδεσμο και τα παραπάνω στοιχεία σε όποιον έχει τον κωδικό της ομάδας. Όλα διαγράφονται αυτόματα από τις 8 Νοεμβρίου 2026.',
   demoBanner: 'Δοκιμαστική έκδοση: δοκιμάστε την, αλλά μην βάζετε πραγματικά ονόματα ή διευθύνσεις. Κωδικός ομάδας: DEMO',
+  demoKeySoon: 'Για τον διαχειριστή: η δοκιμαστική έκδοση σταματά να λειτουργεί στις {date}. Κάντε νέο deploy του κλάδου demo στο Amplify πριν από τότε.',
+  demoKeyNote: 'Για τον διαχειριστή: το κλειδί API της δοκιμαστικής έκδοσης ισχύει 365 ημέρες από το τελευταίο deploy (αυτό: έως {date}). Αν η ημερομηνία έχει περάσει, κάντε νέο deploy του κλάδου demo στο Amplify: Hosting → Deployments → demo → Redeploy this version.',
   demoConsent: 'Καταλαβαίνω ότι αυτή είναι δοκιμαστική έκδοση: ό,τι γράψω είναι ορατό σε όποιον έχει τον σύνδεσμο και τον κωδικό της ομάδας.',
   addToMap: 'Προσθήκη στον χάρτη',
   added: 'Προστέθηκε στον χάρτη',

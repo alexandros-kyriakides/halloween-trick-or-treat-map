@@ -1,4 +1,5 @@
 import { a, defineData, type ClientSchema } from '@aws-amplify/backend';
+import { API_KEY_DAYS } from '../settings';
 
 /**
  * No accounts: the API is reached with a public API key, and every rule is
@@ -119,7 +120,7 @@ export const data = defineData({
   schema,
   authorizationModes: {
     defaultAuthorizationMode: 'apiKey',
-    // The key is public (it ships in the web page). It only needs to outlive the event.
-    apiKeyAuthorizationMode: { expiresInDays: 45 },
+    // The key is public (it ships in the web page). Each deploy sets it to expire API_KEY_DAYS later.
+    apiKeyAuthorizationMode: { expiresInDays: API_KEY_DAYS },
   },
 });

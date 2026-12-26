@@ -53,7 +53,7 @@ npm run build
    - `DEMO`: leave it as it is: `false` for all branches, `true` only as the override for the `demo` branch. If it reads `true` for all branches, the real site turns into the demo.
    - **Save.**
 3. **Check that Amplify can still read the repository:** the app page should list the `main` branch with its last build. If the next build fails because Amplify can't reach GitHub (for example, its GitHub access was revoked), reconnect the repository in the app's settings.
-4. **Deploy:** merging the step 1 changes starts a build. If the code was already merged, use **Hosting → Deployments → Redeploy this version**. A build takes about 10 minutes. Each deploy also renews the public API key, which lasts 45 days from the deploy.
+4. **Deploy:** merging the step 1 changes starts a build. If the code was already merged, use **Hosting → Deployments → Redeploy this version**. A build takes about 10 minutes. Each deploy also renews the public API key, which lasts 365 days from the deploy (`API_KEY_DAYS` in `amplify/settings.ts`).
 5. **Check the table** (optional):
    ```bash
    aws dynamodb scan --table-name halloween-map-entries-main --select COUNT
